@@ -10,7 +10,7 @@
     mc:Ignorable="d">
 
     <Grid>
-        <ScrollViewer>
+        <!--<ScrollViewer>
             <muxc:ItemsRepeater
                 x:Name="SoundsGridView"
                 x:Uid="SoundsGridView"
@@ -20,7 +20,19 @@
                 ItemsSource="{x:Bind ViewModel.Sounds}"
                 Layout="{x:Bind Layout, Mode=OneWay}"
                 TabFocusNavigation="Once" />
-        </ScrollViewer>
+        </ScrollViewer>-->
+        <GridView
+            AllowDrop="True"
+            CanReorderItems="True"
+            ItemTemplate="{x:Bind ItemTemplate, Mode=OneWay}"
+            ItemsSource="{x:Bind ViewModel.Sounds}"
+            SelectionMode="None">
+            <GridView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                    <Setter Property="Margin" Value="0,0,8,8" />
+                </Style>
+            </GridView.ItemContainerStyle>
+        </GridView>
 
         <muxc:ProgressRing
             x:Uid="SoundsLoadingRing"

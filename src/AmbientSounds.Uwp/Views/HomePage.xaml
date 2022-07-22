@@ -21,7 +21,7 @@
                 The control below gets its viewmodel/datacontext
                 via the itemRepeater's OnElementPrepared event.
             -->
-            <controls:SoundItemControl />
+            <controls:SoundItemControl ViewModel="{x:Bind}" />
         </DataTemplate>
     </Page.Resources>
 

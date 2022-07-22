@@ -6,6 +6,8 @@ using Microsoft.Toolkit.Mvvm.ComponentModel;
 using Microsoft.Toolkit.Mvvm.Input;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -142,12 +144,37 @@ namespace AmbientSounds.ViewModels
             }
 
             UpdateItemPositions();
+            Sounds.CollectionChanged += OnSoundsChanged;
+        }
+
+        private SoundViewModel _reorderItem;
+        private int _reorderIndexFrom;
+
+        private void OnSoundsChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            switch (e.Action)
+            {
+                case NotifyCollectionChangedAction.Remove:
+                    if (e.OldItems.Count > 0 && e.OldItems[0] is SoundViewModel item)
+                    {
+                        _reorderItem = item;
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Add:
+                    if (_reorderItem is not null)
+                    {
+                        // need to figure out the best way to store the order data.
+                        // because this will inform us of how to handle the actual reordering.
+                    }
+                    break;
+            }
         }
 
         public void Dispose()
         {
             _provider.LocalSoundAdded -= OnLocalSoundAdded;
             _provider.LocalSoundDeleted -= OnLocalSoundDeleted;
+            Sounds.CollectionChanged -= OnSoundsChanged;
 
             foreach (var s in Sounds)
             {
